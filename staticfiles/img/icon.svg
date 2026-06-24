@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DjangoDev icon">
+  <rect width="512" height="512" rx="96" fill="#08111f"/>
+  <path d="M112 160h118c99 0 170 56 170 128s-71 128-170 128H112V160Z" fill="#2dd4bf"/>
+  <path d="M178 220v136h48c55 0 94-27 94-68s-39-68-94-68h-48Z" fill="#08111f"/>
+  <path d="M354 120h46v272h-46z" fill="#f59e0b"/>
+</svg>

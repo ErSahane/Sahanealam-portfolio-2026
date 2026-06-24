@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About | Sahane Alam{% endblock %}
+
+{% block content %}
+
+<section class="about-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+
+        <div class="col-lg-7">
+
+            <span class="eyebrow">About Me</span>
+
+            <h1 class="display-3 fw-bold">
+                Building Scalable Web Applications
+                with Python & Django
+            </h1>
+
+            <p class="lead mt-4">
+                I'm Sahane Alam, a Python Django Full Stack Developer
+                passionate about building modern, scalable and secure
+                web applications. I specialize in backend architecture,
+                REST APIs, databases and responsive user experiences.
+            </p>
+
+            <div class="d-flex gap-3 flex-wrap mt-4">
+
+                <a href="{% url 'contact' %}"
+                   class="btn btn-accent btn-lg">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Hire Me
+                </a>
+
+                <a href="{% url 'resume' %}"
+                   class="btn btn-outline-light btn-lg">
+                    <i class="fa-solid fa-file"></i>
+                    View Resume
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5 text-center">
+
+            <img src="{% static 'img/developer-profile.jpg' %}"
+                 class="img-fluid about-photo"
+                 alt="Sahane Alam">
+
+        </div>
+
+    </div>
+</div>
+
+
+</section>
+
+<section class="section">
+    <div class="container">
+
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="surface-card stat-card">
+                <h2>1+</h2>
+                <span>Years Experience</span>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="surface-card stat-card">
+                <h2>10+</h2>
+                <span>Projects Completed</span>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="surface-card stat-card">
+                <h2>100%</h2>
+                <span>Client Satisfaction</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+    <div class="row g-5">
+
+        <div class="col-lg-6">
+
+            <h2 class="section-title">
+                Professional Summary
+            </h2>
+
+            <p>
+                I develop production-ready Django applications with
+                clean architecture, secure authentication systems,
+                optimized database structures and scalable APIs.
+            </p>
+
+            <p>
+                My focus is delivering fast, responsive and SEO-friendly
+                web solutions that help businesses grow.
+            </p>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <h2 class="section-title">
+                Core Technologies
+            </h2>
+
+            <div class="skills-grid">
+
+                <span>Python</span>
+                <span>Django</span>
+                <span>Django REST Framework</span>
+                <span>MySQL</span>
+                <span>PostgreSQL</span>
+                <span>Bootstrap 5</span>
+                <span>JavaScript</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Git</span>
+                <span>GitHub</span>
+                <span>Linux</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="section alt-band">
+
+
+<div class="container">
+
+    <h2 class="section-title text-center mb-5">
+        Career Journey
+    </h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h4>2026</h4>
+            <h3>Python Django Full Stack Developer</h3>
+            <p>
+                Developing advanced Django applications,
+                APIs, dashboards and deployment solutions.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>2025</h4>
+            <h3>Backend Development</h3>
+            <p>
+                Worked on database design, authentication,
+                APIs and business applications.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>2024</h4>
+            <h3>Full Stack Training</h3>
+            <p>
+                Learned Python, Django, JavaScript,
+                HTML, CSS and software engineering.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="section">
+
+
+<div class="container">
+
+    <div class="surface-card p-5 text-center">
+
+        <h2 class="mb-3">
+            Why Work With Me?
+        </h2>
+
+        <p class="lead">
+            Clean Code • Fast Performance • Secure Development •
+            Modern UI • Scalable Architecture
+        </p>
+
+        <a href="{% url 'contact' %}"
+           class="btn btn-accent btn-lg mt-3">
+            Start a Project
+        </a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+{% endblock %}

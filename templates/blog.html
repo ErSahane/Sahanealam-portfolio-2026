@@ -1,0 +1,365 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Blog | Sahane Alam{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+
+<section class="blog-hero">
+<div data-aos="fade-up">
+<div class="container text-center">
+
+    <span class="eyebrow">Developer Blog</span>
+
+    <h1 class="blog-title">
+        Python, Django & Full Stack Development Articles
+    </h1>
+
+    <p class="blog-subtitle">
+        Tutorials, development insights, deployment guides,
+        database design, REST APIs and real-world software engineering.
+    </p>
+
+    <div class="blog-stats">
+
+        <div class="blog-stat-card">
+            <h3>{{ page_obj.paginator.count }}+</h3>
+            <span>Articles</span>
+        </div>
+
+        <div class="blog-stat-card">
+            <h3>10K+</h3>
+            <span>Readers</span>
+        </div>
+
+        <div class="blog-stat-card">
+            <h3>100%</h3>
+            <span>Practical Content</span>
+        </div>
+
+        <div class="blog-stat-card">
+            <h3>24/7</h3>
+            <span>Learning</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- Featured Blog -->
+
+<section class="featured-blog-section">
+
+
+<div class="container">
+
+    <div class="featured-blog-card">
+
+        <div class="featured-content">
+
+            <span class="featured-badge">
+                <i class="fa-solid fa-fire"></i>
+                Featured Article
+            </span>
+
+            <h2>
+                Learn Django Like A Professional Developer
+            </h2>
+
+            <p>
+                Explore advanced Django concepts, REST APIs,
+                authentication systems, deployment strategies
+                and scalable architecture patterns.
+            </p>
+
+            <a href="#blog-posts"
+               class="btn btn-accent btn-lg">
+                Explore Articles
+            </a>
+
+        </div>
+
+        <div class="featured-image">
+
+            <img
+            src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80"
+            alt="Featured Blog">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- Search Section -->
+
+<section class="section pt-0">
+
+
+<div class="container">
+
+    <div class="blog-filter-box">
+
+        <form class="row g-3" method="get">
+
+            <div class="col-lg-5">
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ query }}"
+                    class="form-control"
+                    placeholder="Search articles...">
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <select
+                    class="form-select"
+                    name="category">
+
+                    <option value="">
+                        All Categories
+                    </option>
+
+                    {% for category in categories %}
+                    <option value="{{ category.slug }}">
+                        {{ category.name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <button
+                    class="btn btn-accent w-100"
+                    type="submit">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- Categories -->
+
+<section class="section pt-0">
+
+
+<div class="container">
+
+    <h2 class="section-title text-center mb-5">
+        Popular Categories
+    </h2>
+
+    <div class="blog-tech-tags">
+
+        <span>Django</span>
+        <span>Python</span>
+        <span>REST API</span>
+        <span>JavaScript</span>
+        <span>Bootstrap</span>
+        <span>Database</span>
+        <span>Deployment</span>
+        <span>GitHub</span>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- Blog Grid -->
+
+<section class="section pt-0" id="blog-posts">
+
+
+<div class="container">
+
+    <div class="row g-4">
+
+        {% for post in page_obj %}
+
+        <div class="col-md-6 col-xl-4">
+
+            <article class="blog-card">
+
+                {% if post.cover_image %}
+                <img
+                    src="{{ post.cover_image.url }}"
+                    alt="{{ post.title }}"
+                    class="blog-image">
+                {% else %}
+                <img
+                    src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80"
+                    alt="{{ post.title }}"
+                    class="blog-image">
+                {% endif %}
+
+                <div class="blog-content">
+
+                    <span class="blog-category">
+                        {{ post.category }}
+                    </span>
+
+                    <h3>
+                        <a href="{{ post.get_absolute_url }}">
+                            {{ post.title }}
+                        </a>
+                    </h3>
+
+                    <p>
+                        {{ post.excerpt|truncatechars:130 }}
+                    </p>
+
+                    <div class="blog-meta">
+
+                        <span>
+                            <i class="fa-regular fa-clock"></i>
+                            {{ post.reading_time }} min
+                        </span>
+
+                        <span>
+                            <i class="fa-regular fa-eye"></i>
+                            {{ post.views }}
+                        </span>
+
+                    </div>
+
+                    <a href="{{ post.get_absolute_url }}"
+                       class="read-more">
+
+                        Read Article
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="surface-card text-center p-5">
+
+                <i class="fa-solid fa-newspaper fa-4x mb-4"></i>
+
+                <h3>No Articles Found</h3>
+
+                <p>
+                    No blog posts available right now.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% include "partials/pagination.html" %}
+
+</div>
+
+
+</section>
+
+<!-- Newsletter -->
+
+<section class="newsletter-section">
+
+<div class="container">
+
+    <div class="newsletter-box">
+
+        <h2>
+            Subscribe For Latest Articles
+        </h2>
+
+        <p>
+            Get Django, Python and Full Stack Development
+            tutorials directly in your inbox.
+        </p>
+
+        <form class="newsletter-form">
+
+            <input
+                type="email"
+                placeholder="Enter your email">
+
+            <button
+                class="btn btn-light">
+
+                Subscribe
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- CTA -->
+
+<section class="section">
+
+<div class="container">
+
+    <div class="surface-card text-center p-5">
+
+        <h2 class="mb-3">
+            Need A Django Developer?
+        </h2>
+
+        <p class="mb-4">
+            I build scalable Django applications,
+            REST APIs, dashboards and business solutions.
+        </p>
+
+        <a href="{% url 'contact' %}"
+           class="btn btn-accent btn-lg">
+
+            Start A Project
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+{% endblock %}

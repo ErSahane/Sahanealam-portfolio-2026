@@ -1,0 +1,103 @@
+<div class="col-md-6 col-xl-4" data-aos="fade-up">
+
+
+<article class="premium-project-card h-100">
+
+    <div class="project-image">
+
+        {% if project.image %}
+            <img src="{{ project.image.url }}"
+                 alt="{{ project.title }}"
+                 loading="lazy">
+        {% else %}
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80"
+                 alt="{{ project.title }}"
+                 loading="lazy">
+        {% endif %}
+
+        <div class="project-overlay">
+
+            {% if project.live_url %}
+            <a href="{{ project.live_url }}"
+               target="_blank"
+               class="overlay-btn">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            {% endif %}
+
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}"
+               target="_blank"
+               class="overlay-btn">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="project-content">
+
+        <div class="project-top">
+
+            <span class="project-category">
+                {{ project.category|default:"Full Stack" }}
+            </span>
+
+            <span class="project-views">
+                <i class="fa-regular fa-eye"></i>
+                {{ project.views }}
+            </span>
+
+        </div>
+
+        <h3 class="project-title">
+
+            <a href="{{ project.get_absolute_url }}">
+                {{ project.title }}
+            </a>
+
+        </h3>
+
+        <p class="project-summary">
+            {{ project.summary }}
+        </p>
+
+        <div class="tech-stack">
+
+            {% for tech in project.tech_list|slice:":5" %}
+                <span>{{ tech }}</span>
+            {% endfor %}
+
+        </div>
+
+        <div class="project-buttons">
+
+            <a href="{{ project.get_absolute_url }}"
+               class="btn btn-outline-light btn-sm">
+
+                <i class="fa-solid fa-eye"></i>
+                Details
+
+            </a>
+
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}"
+               target="_blank"
+               class="btn btn-dark btn-sm">
+
+                <i class="fa-brands fa-github"></i>
+                GitHub
+
+            </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</article>
+
+
+</div>

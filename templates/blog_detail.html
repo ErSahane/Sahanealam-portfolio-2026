@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | Blog{% endblock %}
+{% block content %}
+<article>
+  <section class="page-hero compact"><div class="container"><span class="eyebrow">{{ post.category }} | {{ post.reading_time }} min read</span><h1>{{ post.title }}</h1><p>{{ post.excerpt }}</p></div></section>
+  <section class="section">
+    <div class="container narrow">
+      <div class="surface-card blog-content">{{ post.content|safe }}</div>
+      <div class="surface-card mt-4">
+        <h2 class="h4">Leave a comment</h2>
+        <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-accent" type="submit">Submit Comment</button></form>
+      </div>
+    </div>
+  </section>
+</article>
+{% endblock %}

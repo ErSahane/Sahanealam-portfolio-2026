@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Testimonials | Sahane Alam{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+
+<section class="testimonial-hero">
+
+
+<div class="container text-center">
+
+    <span class="eyebrow">
+        Client Reviews
+    </span>
+
+    <h1 class="testimonial-title">
+        What Clients Say About My Work
+    </h1>
+
+    <p class="testimonial-subtitle">
+        Feedback from clients and collaborators who trusted me
+        for Django, Full Stack Development and Web Solutions.
+    </p>
+
+    <div class="testimonial-stats">
+
+        <div class="review-stat">
+            <h3>10+</h3>
+            <span>Projects</span>
+        </div>
+
+        <div class="review-stat">
+            <h3>100%</h3>
+            <span>Satisfaction</span>
+        </div>
+
+        <div class="review-stat">
+            <h3>24/7</h3>
+            <span>Support</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- Testimonials -->
+
+<section class="section">
+<div class="container">
+
+    <div class="row g-4">
+
+        {% for item in testimonials %}
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="testimonial-card">
+
+                <div class="quote-icon">
+                    <i class="fa-solid fa-quote-left"></i>
+                </div>
+
+                <div class="stars">
+
+                    {% for i in "12345" %}
+                    <i class="fa-solid fa-star"></i>
+                    {% endfor %}
+
+                </div>
+
+                <p class="testimonial-review">
+                    {{ item.review }}
+                </p>
+
+                <div class="client-info">
+
+                    {% if item.avatar %}
+                    <img src="{{ item.avatar.url }}"
+                         alt="{{ item.name }}"
+                         class="client-avatar">
+                    {% endif %}
+
+                    <div>
+
+                        <h4>
+                            {{ item.name }}
+                        </h4>
+
+                        <span>
+                            {{ item.role }}
+                            {% if item.company %}
+                            • {{ item.company }}
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="surface-card text-center p-5">
+
+                <i class="fa-solid fa-comments fa-4x mb-4"></i>
+
+                <h3>No Testimonials Yet</h3>
+
+                <p>
+                    Client reviews will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="section pt-0">
+
+
+<div class="container">
+
+    <div class="testimonial-cta">
+
+        <h2>
+            Ready To Work Together?
+        </h2>
+
+        <p>
+            Let's build your next web application.
+        </p>
+
+        <a href="{% url 'contact' %}"
+           class="btn btn-light btn-lg">
+
+            Contact Me
+
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+{% endblock %}

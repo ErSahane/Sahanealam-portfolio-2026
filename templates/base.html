@@ -1,0 +1,117 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}I am Sahane Alam Python Django Full Stack Developer{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Premium portfolio for a Python Django Full Stack Developer specializing in scalable web apps, APIs, databases, and deployment.{% endblock %}">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="{{ site_url }}{{ request.path }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}Python Django Full Stack Developer{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Django, REST APIs, MySQL, PostgreSQL, Bootstrap, JavaScript, and production deployment.{% endblock %}">
+  <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="{% static 'manifest.json' %}">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=1.1">
+  <script src="{% static 'js/main.js' %}?v=1.1" defer></script>
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Python Django Full Stack Developer",
+    "jobTitle": "Full Stack Developer",
+    "url": "{{ site_url }}",
+    "sameAs": ["https://github.com/{{ github_username }}"]
+  }
+  </script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar navbar-expand-lg fixed-top app-nav" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{% url 'home' %}"><span class="brand-mark">SA</span> Sahane.Dev</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'projects' %}">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'blog' %}">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'testimonials' %}">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'resume' %}">Resume</a></li>
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" aria-label="Toggle dark and light mode" data-theme-toggle>
+              <i class="fa-solid fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    {% if messages %}
+      <div class="toast-wrap" aria-live="polite">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }} shadow-sm">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <h2 class="h4">Sahane.Dev</h2>
+          <p class="muted">Building reliable web products with Django, REST APIs, MySQL, PostgreSQL, Bootstrap, and thoughtful deployment practices.</p>
+          <div class="social-row">
+            <a href="https://github.com/ErSahane" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sahane-alam-598923327/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://wa.me/9058454328"target="_blank"aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="mailto:sahanealam07860@gmail.com" aria-label="Email"> <i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <h3 class="h6 text-uppercase">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="{% url 'projects' %}">Projects</a></li>
+            <li><a href="{% url 'blog' %}">Blog</a></li>
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'sitemap' %}">Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h6 text-uppercase">Newsletter</h3>
+          <form class="newsletter-form" method="post" action="{% url 'newsletter_subscribe' %}">
+            {% csrf_token %}
+            {{ newsletter_form.email }}
+            <button type="submit" class="btn btn-accent"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="{% static 'js/main.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

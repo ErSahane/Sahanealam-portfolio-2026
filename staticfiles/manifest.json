@@ -1,0 +1,21 @@
+{
+  "name": "DjangoDev Portfolio",
+  "short_name": "DjangoDev",
+  "description": "Premium portfolio for a Python Django Full Stack Developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/static/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/static/img/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

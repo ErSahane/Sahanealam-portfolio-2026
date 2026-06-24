@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact | Sahane Alam{% endblock %}
+
+{% block content %}
+
+<section class="contact-hero">
+    <div class="container text-center">
+
+
+    <span class="eyebrow">Contact Me</span>
+
+    <h1 class="display-3 fw-bold">
+        Let's Build Something Amazing Together
+    </h1>
+
+    <p class="lead">
+        Have a project in mind? Need a Django Developer?
+        Feel free to contact me anytime.
+    </p>
+
+</div>
+
+
+</section>
+
+<section class="section">
+
+
+<div class="container">
+
+    <div class="row g-4">
+
+        <!-- Contact Form -->
+
+        <div class="col-lg-7">
+
+            <div class="surface-card contact-card">
+
+                <h2 class="mb-4">
+                    Send Me a Message
+                </h2>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button class="btn btn-accent btn-lg mt-3" type="submit">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Contact Info -->
+
+        <div class="col-lg-5">
+
+            <div class="surface-card contact-info-card">
+
+                <h3>Contact Information</h3>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <p>
+                            <a href="mailto:sahanealam@gmail.com">
+                                sahanealam@gmail.com
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <p>
+                            <a href="https://wa.me/9058454328"
+                               target="_blank">
+                                Chat on WhatsApp
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <strong>Location</strong>
+                        <p>New Ashok Nagar, Delhi, India</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- Google Map -->
+
+<section class="section pt-0">
+
+
+<div class="container">
+
+    <div class="surface-card p-3">
+
+        <h2 class="text-center mb-4">
+            My Location
+        </h2>
+
+        <iframe
+            src="https://www.google.com/maps?q=New+Ashok+Nagar+Delhi&output=embed"
+            width="100%"
+            height="450"
+            style="border:0;border-radius:20px;"
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- Social Section -->
+
+<section class="section pt-0">
+
+<div class="container">
+
+    <div class="surface-card text-center p-5">
+
+        <h2 class="mb-4">
+            Connect With Me
+        </h2>
+
+        <div class="social-icons">
+
+            <a href="https://github.com/ErSahane" target="_blank">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="https://linkedin.com/in/sahane-alam-598923327"
+               target="_blank">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+
+            <a href="https://wa.me/9058454328"
+               target="_blank">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+{% endblock %}

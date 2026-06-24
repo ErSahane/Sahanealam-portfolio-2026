@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Portfolio{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">Staff Dashboard</span><h1>Portfolio analytics</h1></div></section>
+<section class="section"><div class="container"><div class="row g-4">
+<div class="col-md-3"><div class="surface-card stat"><strong>{{ total_visitors }}</strong><span>Total visitors</span></div></div>
+<div class="col-md-3"><div class="surface-card stat"><strong>{{ monthly_visitors }}</strong><span>Monthly visitors</span></div></div>
+<div class="col-md-3"><div class="surface-card stat"><strong>{{ contact_messages }}</strong><span>Contact messages</span></div></div>
+<div class="col-md-3"><div class="surface-card stat"><strong>{{ blog_views }}</strong><span>Blog views</span></div></div>
+</div><div class="surface-card mt-4"><h2 class="h4">Popular projects</h2>{% for project in popular_projects %}<p class="d-flex justify-content-between"><span>{{ project.title }}</span><span>{{ project.views }} views</span></p>{% endfor %}</div></div></section>
+{% endblock %}

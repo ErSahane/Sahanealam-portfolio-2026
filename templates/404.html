@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found{% endblock %}
+{% block content %}
+<section class="page-hero error-page"><div class="container text-center"><span class="eyebrow">404</span><h1>This page moved out of scope</h1><p>The route you requested does not exist. Head back to the portfolio and keep exploring.</p><a class="btn btn-accent" href="{% url 'home' %}">Back Home</a></div></section>
+{% endblock %}
